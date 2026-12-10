@@ -1,0 +1,21 @@
+name: ServerRP
+version: 1.0.0
+main: ru.serverrp.ServerRpPlugin
+api-version: '1.21'
+description: Отправка серверного ресурспака по команде /rp.
+author: ServerRP
+
+commands:
+  rp:
+    description: Получить серверный ресурспак.
+    usage: /rp
+    aliases: [pack, resourcepack]
+    permission: serverrp.use
+
+permissions:
+  serverrp.use:
+    description: Разрешает запрашивать ресурспак командой /rp.
+    default: true
+  serverrp.admin:
+    description: Перезагрузка конфигурации (/rp reload).
+    default: op
