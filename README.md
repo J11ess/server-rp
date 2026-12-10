@@ -6,8 +6,11 @@
 ```
 https://github.com/J11ess/server-rp/releases/download/pack/DOPRES.zip
 ```
-SHA-1: `7a9d00e85d19ea6e039a54dfe3f9cfbb1b158384` (921 404 байта)
-Внутри `pack.mcmeta` описание: `DOPRES`.
+SHA-1: `86327a4c0054ca36835e3e81b7f694f533a6478b` (1 194 197 байт)
+Внутри `pack.mcmeta`: `"description": "DOPRES 1.1"`.
+
+Ассеты в паке названы стабильно (`models/model/cuffed_shadow_1.json`, `textures/item/cuffed_steve.png`),
+обфускация BetterModel выключена — пересборка пака больше не сдвигает имена.
 
 ## Плагин ServerRP 2.1.0
 
@@ -20,3 +23,10 @@ SHA-1: `7a9d00e85d19ea6e039a54dfe3f9cfbb1b158384` (921 404 байта)
 по событию `SUCCESSFULLY_LOADED`. Пока хеш в конфиге совпадает — повторной закачки не будет.
 
 Исходники в `ServerRP/`, готовый jar — `ServerRP-2.1.0.jar`.
+
+## PoliceTools 1.1.9-bm25
+
+Исправления:
+* задержанный в наручниках больше не ходит сам — его двигает только офицер за цепь
+  (`PlayerMoveEvent` блокирует горизонталь, телепорты плагина проходят);
+* пак с обфускацией ломал текстуры у тех, у кого была старая копия — обфускация выключена.
