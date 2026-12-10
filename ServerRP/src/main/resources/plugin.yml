@@ -1,13 +1,13 @@
 name: ServerRP
-version: 2.0.0
+version: 2.1.0
 main: ru.serverrp.ServerRpPlugin
 api-version: '1.21'
-description: Ресурспак сервера — ссылка по /rp и установка без повторного скачивания.
+description: "Ресурспак сервера DOPRES."
 author: ServerRP
 
 commands:
   rp:
-    description: Ссылка на ресурспак; apply — установить, reload — перечитать конфиг.
+    description: "Ресурспак DOPRES — ссылка и автоустановка при входе."
     usage: "/rp [apply|reload]"
     aliases: [pack, resourcepack]
     permission: serverrp.use

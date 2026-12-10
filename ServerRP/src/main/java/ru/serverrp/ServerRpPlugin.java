@@ -38,10 +38,13 @@ public final class ServerRpPlugin extends JavaPlugin implements Listener {
     private org.bukkit.configuration.file.FileConfiguration data;
     private java.io.File dataFile;
 
+    private String packName = "DOPRES";
     private String url = "";
     private String sha1Hex = "";
     private byte[] hash = new byte[0];
     private boolean force;
+    private boolean sendOnJoin;
+    private int joinDelayTicks;
     private Component prompt = Component.empty();
 
     @Override
@@ -51,14 +54,18 @@ public final class ServerRpPlugin extends JavaPlugin implements Listener {
         this.data = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(dataFile);
         reloadSettings();
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("ServerRP включён: " + (url.isBlank() ? "URL не задан" : url));
+        getLogger().info("ServerRP включён: пак \"" + packName + "\", "
+                + (url.isBlank() ? "URL не задан" : url));
     }
 
     public void reloadSettings() {
         reloadConfig();
         var config = getConfig();
+        this.packName = config.getString("pack-name", "DOPRES").trim();
         this.url = config.getString("url", "").trim();
         this.force = config.getBoolean("force", false);
+        this.sendOnJoin = config.getBoolean("send-on-join", true);
+        this.joinDelayTicks = Math.max(1, config.getInt("join-delay-ticks", 40));
         this.sha1Hex = config.getString("sha1", "").trim().toLowerCase();
         this.hash = parseSha1(sha1Hex);
         this.prompt = colorize(config.getString("prompt-message", ""));
@@ -202,6 +209,20 @@ public final class ServerRpPlugin extends JavaPlugin implements Listener {
         } catch (java.io.IOException exception) {
             getLogger().warning("Не удалось сохранить data.yml: " + exception.getMessage());
         }
+    }
+
+    /** При входе сами предлагаем пак, но только если актуальной версии у игрока нет. */
+    @EventHandler
+    public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+        if (!sendOnJoin) {
+            return;
+        }
+        org.bukkit.entity.Player player = event.getPlayer();
+        getServer().getScheduler().runTaskLater(this, () -> {
+            if (player.isOnline() && !isUpToDate(player)) {
+                sendPack(player);
+            }
+        }, joinDelayTicks);
     }
 
     @EventHandler

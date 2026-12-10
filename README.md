@@ -1,19 +1,22 @@
-# server-rp
+# server-rp — ресурспак DOPRES
 
-Ресурспак сервера (BetterModel `build.zip`) и плагин **ServerRP**.
+## Скачивание
 
-## Ресурспак
-
-Прямая ссылка (публичная, без авторизации):
+Публичная ссылка (без авторизации):
 ```
-https://github.com/J11ess/server-rp/releases/download/pack/bettermodel.zip
+https://github.com/J11ess/server-rp/releases/download/pack/DOPRES.zip
 ```
-SHA-1: `674b22c557ff60d06552ea180e2e1af8a0199925` (958 979 байт)
+SHA-1: `7a9d00e85d19ea6e039a54dfe3f9cfbb1b158384` (921 404 байта)
+Внутри `pack.mcmeta` описание: `DOPRES`.
 
-## ServerRP 2.0.0
+## Плагин ServerRP 2.1.0
 
-* `/rp` — личная кликабельная ссылка на скачивание (в чат, пак не навязывается)
-* `/rp apply` — запрос на установку; если актуальный пак уже стоит, ничего не отправляется
-* `/rp reload` — перечитать config.yml (право `serverrp.admin`)
+* при входе сам предлагает пак — но только если актуальной версии у игрока нет;
+* `/rp` — личная кликабельная ссылка на скачивание;
+* `/rp apply` — принудительно отправить запрос (тоже пропускается, если пак уже стоит);
+* `/rp reload` — перечитать конфиг (право `serverrp.admin`).
 
-Исходники в `ServerRP/`, готовый jar — `ServerRP-2.0.0.jar`.
+Отметка «пак установлен» пишется в `plugins/ServerRP/data.yml` в виде `installed.<uuid>: <sha1>`
+по событию `SUCCESSFULLY_LOADED`. Пока хеш в конфиге совпадает — повторной закачки не будет.
+
+Исходники в `ServerRP/`, готовый jar — `ServerRP-2.1.0.jar`.
